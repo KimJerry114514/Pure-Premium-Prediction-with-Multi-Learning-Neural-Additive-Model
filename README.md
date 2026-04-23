@@ -155,45 +155,7 @@ Rscript r_models/GBM.R
 - SHAP 图
 - 模型权重与运行配置
 
-它们默认不进入 Git 仓库。
-
-## GitHub 发布建议
-
-建议上传：
-
-- `data/processed/freMTPL2_prepared.csv`
-- `docs/*.tex`
-- `notebooks/FreqSev_predict.ipynb`
-- `notebooks/freMTPLfreq_data.R`
-- `py_models/nam/*.py`
-- `py_models/mtl-nam/*.py`
-- `r_models/*.R`
-- `requirements.txt`
-- `README.md`
-
-建议不上传：
-
-- `.idea/`、`.vscode/`
-- `output/`、`results/`
-- `py_models/outputs_*`
-- `r_models/outputs/`
-- `r_models/gbm/*.RData`
-- `r_models/glm/*.rds`
-- `*.pt`
-- `docs/*.log`、`docs/*.aux`、`docs/*.pdf`
-- 论文成稿、Word 交付文件、Excel 汇总件
-
-## 说明
-
-- 本仓库更适合做“论文代码与实验复现仓库”，而不是“所有中间过程文件的大杂烩”。
-- 若后续准备正式公开，建议在仓库首页附上论文题目、作者、年份和学校信息。
-- 如果你后面希望把仓库进一步打磨成公开开源项目，下一步最值得做的是补一个真正的数据预处理脚本，把 `data/raw -> data/processed` 这一步也完全代码化。
 
 ## License
 
 本仓库代码采用 `MIT License` 发布，详见根目录下的 `LICENSE` 文件。
-
-注意：
-
-- `LICENSE` 适用于本仓库中的代码与我整理后提交的文本说明。
-- 数据文件，尤其是 `freMTPL` 相关数据及其处理版本，可能受到原始数据来源或再分发条款约束；如需进一步公开传播，请以原始数据许可为准。
