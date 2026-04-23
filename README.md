@@ -41,7 +41,7 @@ pure_premium_mtl_nam/
 │   ├── GBM.R
 │   └── GBM_fixed.R
 ├── requirements.txt
-└── Readme.md
+└── README.md
 ```
 
 ## 数据说明
@@ -169,7 +169,7 @@ Rscript r_models/GBM.R
 - `py_models/mtl-nam/*.py`
 - `r_models/*.R`
 - `requirements.txt`
-- `Readme.md`
+- `README.md`
 
 建议不上传：
 
@@ -186,5 +186,14 @@ Rscript r_models/GBM.R
 ## 说明
 
 - 本仓库更适合做“论文代码与实验复现仓库”，而不是“所有中间过程文件的大杂烩”。
-- 若后续准备正式公开，建议再补一个 `LICENSE`，并在仓库首页附上论文题目、作者、年份和学校信息。
+- 若后续准备正式公开，建议在仓库首页附上论文题目、作者、年份和学校信息。
 - 如果你后面希望把仓库进一步打磨成公开开源项目，下一步最值得做的是补一个真正的数据预处理脚本，把 `data/raw -> data/processed` 这一步也完全代码化。
+
+## License
+
+本仓库代码采用 `MIT License` 发布，详见根目录下的 `LICENSE` 文件。
+
+注意：
+
+- `LICENSE` 适用于本仓库中的代码与我整理后提交的文本说明。
+- 数据文件，尤其是 `freMTPL` 相关数据及其处理版本，可能受到原始数据来源或再分发条款约束；如需进一步公开传播，请以原始数据许可为准。
