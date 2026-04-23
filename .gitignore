@@ -1,0 +1,72 @@
+# OS / IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Local environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# TensorBoard / runtime logs
+runs/
+tensorboard/
+events.out.tfevents.*
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Local exploratory files not intended for release
+r_models/garbage/
+notebooks/Freqsev_predict_test.py
+py_models/beMTPL97_gbm.ipynb
+
+# Data release policy
+data/raw/
+
+# Generated experiment outputs
+py_models/outputs_nam/
+py_models/outputs_mtl-nam/
+r_models/outputs/
+r_models/gbm/*.RData
+r_models/glm/*.rds
+r_models/glm/*_summary.txt
+results/
+output/
+Rplots.pdf
+
+# Model weights / checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# LaTeX build artifacts
+docs/*.aux
+docs/*.bbl
+docs/*.bcf
+docs/*.blg
+docs/*.fdb_latexmk
+docs/*.fls
+docs/*.log
+docs/*.out
+docs/*.run.xml
+docs/*.synctex.gz
+docs/*.toc
+docs/*.xdv
+docs/*.pdf

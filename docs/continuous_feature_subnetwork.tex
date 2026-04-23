@@ -1,0 +1,58 @@
+\documentclass[border=10pt,tikz]{standalone}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,
+  y=1cm,
+  neuron/.style={
+    draw,
+    circle,
+    minimum size=7.2mm,
+    inner sep=0pt,
+    line width=0.9pt,
+    fill=cyan!35
+  },
+  conn/.style={draw=black!45, line width=0.38pt},
+  lab/.style={font=\small, align=center, text=black!75},
+  nodelab/.style={font=\small, text=black!75}
+]
+
+\node[neuron] (xj) at (0,0) {};
+\node[nodelab, above=0.28cm of xj] {$x_j$};
+
+\node[neuron] (out) at (14.4,0) {};
+\node[nodelab, above=0.28cm of out] {$f_j(x_j)$};
+
+\foreach \y in {3.75,3.25,2.75,2.25,1.75,1.25,0.75,0.25,-0.25,-0.75,-1.25,-1.75,-2.25,-2.75,-3.25,-3.75} {
+  \draw[conn] (xj) -- (4.8,\y);
+}
+
+\foreach \ya in {3.75,3.25,2.75,2.25,1.75,1.25,0.75,0.25,-0.25,-0.75,-1.25,-1.75,-2.25,-2.75,-3.25,-3.75} {
+  \foreach \yb in {3.75,3.25,2.75,2.25,1.75,1.25,0.75,0.25,-0.25,-0.75,-1.25,-1.75,-2.25,-2.75,-3.25,-3.75} {
+    \draw[conn] (4.8,\ya) -- (9.6,\yb);
+  }
+}
+
+\foreach \y in {3.75,3.25,2.75,2.25,1.75,1.25,0.75,0.25,-0.25,-0.75,-1.25,-1.75,-2.25,-2.75,-3.25,-3.75} {
+  \draw[conn] (9.6,\y) -- (out);
+}
+
+\foreach \y in {3.75,3.25,2.75,2.25,1.75,1.25,0.75,0.25,-0.25,-0.75,-1.25,-1.75,-2.25,-2.75,-3.25,-3.75} {
+  \node[neuron] at (4.8,\y) {};
+  \node[neuron] at (9.6,\y) {};
+}
+
+\node[lab] at (0,-4.85) {输入层 $\in \mathbb{R}^{1}$};
+\node[lab] at (4.8,-4.85) {隐藏层1 $\in \mathbb{R}^{16}$};
+\node[lab] at (9.6,-4.85) {隐藏层2 $\in \mathbb{R}^{16}$};
+\node[lab] at (14.4,-4.85) {输出层 $\in \mathbb{R}^{1}$};
+
+\node[lab] at (4.8,4.55) {ReLU};
+\node[lab] at (9.6,4.55) {ReLU};
+
+\end{tikzpicture}
+\end{document}

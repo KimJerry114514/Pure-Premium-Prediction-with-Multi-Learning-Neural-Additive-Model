@@ -1,0 +1,212 @@
+% NAM (Neural Additive Model) 网络架构图 — 学术风格
+% 编译方式: pdflatex nam_architecture.tex  或  xelatex nam_architecture.tex
+\documentclass[border=10pt,tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, fit, backgrounds, decorations.pathreplacing}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Stealth,
+    % ── 样式 ──
+    neuron/.style={draw, circle, minimum size=5.5pt, inner sep=0pt, fill=white},
+    inputnode/.style={draw, circle, minimum size=16pt, inner sep=0pt, font=\footnotesize},
+    bignode/.style={draw, circle, minimum size=30pt, inner sep=0pt, font=\large},
+    subbox/.style={draw, rounded corners=2pt, line width=0.7pt, fill=cyan!6,
+                   inner sep=5pt},
+    embbox/.style={draw, rounded corners=2pt, line width=0.7pt, fill=green!8,
+                   inner sep=5pt, dashed},
+    conn/.style={-, thin, black!50},
+    arr/.style={->, thick},
+    dotlabel/.style={font=\Large},
+  ]
+
+  % ══════════════════════════════════════════════════════════════
+  %  宏: 连续子网络  1 → 16 → 16 → 1
+  %  #1=前缀, #2=shift坐标
+  % ══════════════════════════════════════════════════════════════
+  \newcommand{\drawContSubnet}[2]{%
+    \begin{scope}[shift={#2}]
+      % 输入层: 1 neuron
+      \node[neuron] (#1-i1) at (0, 0) {};
+      % 隐藏层 1: 16 neurons (画 6 个 + 省略)
+      \foreach \k in {1,...,6} {
+        \node[neuron] (#1-h1-\k) at (0.9, 1.0-0.4*\k+0.4) {};
+      }
+      \node[font=\tiny] at (0.9, -1.6) {$\scriptstyle 16$};
+      % 隐藏层 2: 16 neurons (画 6 个 + 省略)
+      \foreach \k in {1,...,6} {
+        \node[neuron] (#1-h2-\k) at (1.8, 1.0-0.4*\k+0.4) {};
+      }
+      \node[font=\tiny] at (1.8, -1.6) {$\scriptstyle 16$};
+      % 输出层: 1 neuron
+      \node[neuron] (#1-o1) at (2.7, 0) {};
+      % 连接
+      \foreach \j in {1,...,6} {
+        \draw[conn] (#1-i1) -- (#1-h1-\j);
+      }
+      \foreach \i in {1,...,6} {
+        \foreach \j in {1,...,6} {
+          \draw[conn] (#1-h1-\i) -- (#1-h2-\j);
+        }
+      }
+      \foreach \i in {1,...,6} {
+        \draw[conn] (#1-h2-\i) -- (#1-o1);
+      }
+    \end{scope}
+  }
+
+  % ══════════════════════════════════════════════════════════════
+  %  宏: 分类子网络  Emb(C,4) → 4 → 16 → 16 → 1
+  %  #1=前缀, #2=shift坐标
+  % ══════════════════════════════════════════════════════════════
+  \newcommand{\drawCatSubnet}[2]{%
+    \begin{scope}[shift={#2}]
+      % Embedding 输出: 4 neurons
+      \foreach \k in {1,...,4} {
+        \node[neuron, fill=green!20] (#1-e\k) at (0, 0.6-0.4*\k+0.4) {};
+      }
+      \node[font=\tiny] at (0, -1.2) {$\scriptstyle 4$};
+      % 隐藏层 1: 16 neurons (画 6 个)
+      \foreach \k in {1,...,6} {
+        \node[neuron] (#1-h1-\k) at (0.9, 1.0-0.4*\k+0.4) {};
+      }
+      \node[font=\tiny] at (0.9, -1.6) {$\scriptstyle 16$};
+      % 隐藏层 2: 16 neurons (画 6 个)
+      \foreach \k in {1,...,6} {
+        \node[neuron] (#1-h2-\k) at (1.8, 1.0-0.4*\k+0.4) {};
+      }
+      \node[font=\tiny] at (1.8, -1.6) {$\scriptstyle 16$};
+      % 输出层: 1 neuron
+      \node[neuron] (#1-o1) at (2.7, 0) {};
+      % 连接: embed → h1
+      \foreach \i in {1,...,4} {
+        \foreach \j in {1,...,6} {
+          \draw[conn] (#1-e\i) -- (#1-h1-\j);
+        }
+      }
+      \foreach \i in {1,...,6} {
+        \foreach \j in {1,...,6} {
+          \draw[conn] (#1-h1-\i) -- (#1-h2-\j);
+        }
+      }
+      \foreach \i in {1,...,6} {
+        \draw[conn] (#1-h2-\i) -- (#1-o1);
+      }
+    \end{scope}
+  }
+
+  % ══════════════════════════════════════════════════════════════
+  %  f_1 : 连续子网络 (BonusMalus)   1 → 16 → 16 → 1
+  % ══════════════════════════════════════════════════════════════
+  \drawContSubnet{s1}{(2.6, 0)}
+
+  \begin{scope}[on background layer]
+    \node[subbox, fit=(s1-i1)(s1-h1-1)(s1-h2-1)(s1-h1-6)(s1-h2-6)(s1-o1),
+          inner xsep=8pt, inner ysep=10pt] (box1) {};
+  \end{scope}
+  \node[font=\small, anchor=south] at ($(box1.north)$) {$f_1(x_1)$};
+
+  \node[inputnode, left=0.8cm of box1.west] (x1) {$x_1$};
+  \draw[arr] (x1) -- (box1.west);
+
+  % ══════════════════════════════════════════════════════════════
+  %  f_2 : 连续子网络 (Density)   1 → 16 → 16 → 1
+  % ══════════════════════════════════════════════════════════════
+  \drawContSubnet{s2}{(2.6, -3.2)}
+
+  \begin{scope}[on background layer]
+    \node[subbox, fit=(s2-i1)(s2-h1-1)(s2-h2-1)(s2-h1-6)(s2-h2-6)(s2-o1),
+          inner xsep=8pt, inner ysep=10pt] (box2) {};
+  \end{scope}
+  \node[font=\small, anchor=south] at ($(box2.north)$) {$f_2(x_2)$};
+
+  \node[inputnode, left=0.8cm of box2.west] (x2) {$x_2$};
+  \draw[arr] (x2) -- (box2.west);
+
+  % ── 省略号 ──
+  \node[dotlabel] at ($(box2.south)+(0,-0.6)$) (vdots1) {$\vdots$};
+  \node[dotlabel] at ($(x2.south)+(0,-0.85)$) (vdots_x) {$\vdots$};
+
+  % ══════════════════════════════════════════════════════════════
+  %  f_3 : 分类子网络 (Area)   Emb(C,4) → 4 → 16 → 16 → 1
+  % ══════════════════════════════════════════════════════════════
+  \drawCatSubnet{s3}{(2.6, -7.0)}
+
+  % Embedding 框 (虚线)
+  \begin{scope}[on background layer]
+    \node[embbox, fit=(s3-e1)(s3-e4), inner xsep=4pt, inner ysep=4pt] (emb3) {};
+  \end{scope}
+
+  \begin{scope}[on background layer]
+    \node[subbox, fit=(emb3)(s3-h1-1)(s3-h2-1)(s3-h1-6)(s3-h2-6)(s3-o1),
+          inner xsep=8pt, inner ysep=10pt] (box3) {};
+  \end{scope}
+  \node[font=\small, anchor=south] at ($(box3.north)$) {$f_3(x_3)$};
+  \node[font=\tiny, anchor=south, text=green!50!black] at ($(emb3.north)$) {Embedding};
+
+  \node[inputnode, left=0.8cm of box3.west] (x3) {$x_3$};
+  \draw[arr] (x3) -- (box3.west);
+
+  % ── 省略号 ──
+  \node[dotlabel] at ($(box3.south)+(0,-0.5)$) (vdots2) {$\vdots$};
+
+  % ══════════════════════════════════════════════════════════════
+  %  f_K : 分类子网络 (DrivAge)  Emb(C,4) → 4 → 16 → 16 → 1
+  % ══════════════════════════════════════════════════════════════
+  \drawCatSubnet{sk}{(2.6, -10.6)}
+
+  \begin{scope}[on background layer]
+    \node[embbox, fit=(sk-e1)(sk-e4), inner xsep=4pt, inner ysep=4pt] (embk) {};
+  \end{scope}
+
+  \begin{scope}[on background layer]
+    \node[subbox, fit=(embk)(sk-h1-1)(sk-h2-1)(sk-h1-6)(sk-h2-6)(sk-o1),
+          inner xsep=8pt, inner ysep=10pt] (boxk) {};
+  \end{scope}
+  \node[font=\small, anchor=south] at ($(boxk.north)$) {$f_K(x_K)$};
+  \node[font=\tiny, anchor=south, text=green!50!black] at ($(embk.north)$) {Embedding};
+
+  \node[inputnode, left=0.8cm of boxk.west] (xk) {$x_K$};
+  \draw[arr] (xk) -- (boxk.west);
+
+  % ══════════════════════════════════════════════════════════════
+  %  求和节点 Σ — 放在所有子网络的垂直中心偏右
+  % ══════════════════════════════════════════════════════════════
+  \coordinate (mid_y) at ($(box2.east)!0.5!(box3.east)$);
+  \node[bignode] (sigma) at ($(mid_y)+(2.8,0)$) {$\displaystyle\sum$};
+
+  % 子网络输出 → Σ  (直线箭头，不拐弯)
+  \draw[arr] (s1-o1) -- (sigma);
+  \draw[arr] (s2-o1) -- (sigma);
+  \draw[arr] (s3-o1) -- (sigma);
+  \draw[arr] (sk-o1) -- (sigma);
+
+  % bias β
+  \node[inputnode, below=1.0cm of sigma] (beta) {$\beta$};
+  \draw[arr] (beta) -- (sigma);
+
+  % ══════════════════════════════════════════════════════════════
+  %  激活函数 σ (= exp for log-link)
+  % ══════════════════════════════════════════════════════════════
+  \node[bignode, right=1.4cm of sigma] (act) {$\sigma$};
+  \draw[arr] (sigma) -- (act);
+
+  % 输出
+  \draw[arr] (act.east) -- ++(1.2, 0)
+    node[pos=1, right, font=\small] {$\hat{y}$};
+
+  % ══════════════════════════════════════════════════════════════
+  %  公式标注
+  % ══════════════════════════════════════════════════════════════
+  \node[anchor=north west, font=\footnotesize, align=left, text=black!70]
+    at ($(boxk.south west)+(0,-1.0)$) {%
+    $\displaystyle \hat{y} = \sigma\!\Bigl(\,\beta + \sum_{j=1}^{K} f_j(x_j)\Bigr)$,
+    \quad $\sigma(\cdot)=\exp(\cdot)$, \quad $K=9$ \\[4pt]
+    Continuous: \;$f_j\!: 1 \!\to\! 16 \!\to\! 16 \!\to\! 1$ \quad
+    (Linear $\to$ ReLU $\to$ Linear $\to$ ReLU $\to$ Linear) \\[2pt]
+    Categorical: \;$f_j\!:$ Emb$(C_j,4) \!\to\! 16 \!\to\! 16 \!\to\! 1$
+  };
+
+\end{tikzpicture}
+\end{document}
