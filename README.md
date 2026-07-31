@@ -1,4 +1,4 @@
-# Auto Insurance Pure Premium Prediction: Interpretable Neural Additive Models with Multi-Task Learning
+# Auto Insurance Pure Premium Prediction: Interpretable Neural Additive Models with Multi-Task Learning（MTL-NAM)
 
 This repository contains the cleaned and reorganized codebase for my undergraduate thesis, *Auto Insurance Pure Premium Prediction: Interpretable Neural Additive Models with Multi-Task Learning*.
 
