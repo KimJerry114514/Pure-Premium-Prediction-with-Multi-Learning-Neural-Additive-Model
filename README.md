@@ -1,4 +1,3 @@
-````markdown
 # Auto Insurance Pure Premium Prediction: Interpretable Neural Additive Models with Multi-Task Learning
 
 This repository contains the cleaned and reorganized codebase for my undergraduate thesis, *Auto Insurance Pure Premium Prediction: Interpretable Neural Additive Models with Multi-Task Learning*.
@@ -48,7 +47,6 @@ pure_premium_mtl_nam/
 │   └── GBM_fixed.R
 ├── requirements.txt
 └── README.md
-````
 
 ## Data Description
 
