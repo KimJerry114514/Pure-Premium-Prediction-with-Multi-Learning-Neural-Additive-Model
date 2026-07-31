@@ -1,24 +1,30 @@
-# 车险纯保费预测：基于多任务学习的可解释神经可加模型
+````markdown
+# Auto Insurance Pure Premium Prediction: Interpretable Neural Additive Models with Multi-Task Learning
 
-本仓库对应本科毕业论文《车险纯保费预测——基于多任务学习的可解释神经可加模型》的代码整理版。项目围绕法国车险公开数据 `freMTPL` 展开，比较了 GLM、GBM、单任务 NAM 与多任务 MTL-NAM 在纯保费预测中的表现，并保留了形状函数与 SHAP 可解释性分析所需的代码。
+This repository contains the cleaned and reorganized codebase for my undergraduate thesis, *Auto Insurance Pure Premium Prediction: Interpretable Neural Additive Models with Multi-Task Learning*.
 
-## 项目目标
+The project uses the publicly available French motor insurance dataset `freMTPL` and compares the performance of GLM, GBM, single-task NAM, and multi-task MTL-NAM models for pure premium prediction. It also includes the code required for shape-function visualization and SHAP-based interpretability analysis.
 
-- 以 `Claim Frequency × Claim Severity = Pure Premium` 为主线完成建模。
-- 在相同数据框架下比较传统精算模型与可解释深度学习模型。
-- 输出可审计的特征边际效应、特征重要性与 SHAP 解释结果。
+## Project Objectives
 
-## 仓库中保留的内容
+- Model pure premium through the relationship:
 
-- Python 版 NAM 与 MTL-NAM 源码。
-- R 版 GLM 与 GBM 基线模型。
-- 运行模型所需的处理后数据 `data/processed/freMTPL2_prepared.csv`。
-- 论文插图的 LaTeX/TikZ 源码。
-- 少量用于数据整理和实验记录的 notebook / 脚本。
+  `Claim Frequency × Claim Severity = Pure Premium`
 
-生成型文件如模型权重、交叉验证输出、论文成稿、Excel 汇总、IDE 配置和 LaTeX 编译垃圾文件，不作为 GitHub 发布内容，已通过 `.gitignore` 排除。
+- Compare traditional actuarial models with interpretable deep learning models under a consistent data-processing framework.
+- Produce auditable feature-level marginal effects, feature-importance measures, and SHAP-based explanations.
 
-## 目录结构
+## Repository Contents
+
+- Python implementations of NAM and MTL-NAM.
+- R implementations of the GLM and GBM baseline models.
+- The processed dataset required to run the models: `data/processed/freMTPL2_prepared.csv`.
+- LaTeX/TikZ source files for figures used in the thesis.
+- A small number of notebooks and scripts used for data preparation and experiment tracking.
+
+Generated artifacts—including model weights, cross-validation outputs, the final thesis document, Excel summaries, IDE configuration files, and LaTeX compilation files—are excluded from the GitHub repository through `.gitignore`.
+
+## Directory Structure
 
 ```text
 pure_premium_mtl_nam/
@@ -42,120 +48,125 @@ pure_premium_mtl_nam/
 │   └── GBM_fixed.R
 ├── requirements.txt
 └── README.md
-```
+````
 
-## 数据说明
+## Data Description
 
-主模型直接读取：
+The main models read data directly from:
 
 ```text
 data/processed/freMTPL2_prepared.csv
 ```
 
-该文件已经包含本文实验需要的核心字段，例如：
+This file contains the core variables required for the experiments, including:
 
-- `IDpol`
-- `ClaimNb`
-- `Exposure`
-- `TotalClaimAmount`
-- `Frequency`
-- `Severity`
-- `frac`：6 折交叉验证折号
+* `IDpol`
+* `ClaimNb`
+* `Exposure`
+* `TotalClaimAmount`
+* `Frequency`
+* `Severity`
+* `frac`: fold assignment for six-fold cross-validation
 
-当前发布版本默认保留处理后的建模数据，方便直接复现实验；原始 `freMTPL` 数据提取文件不再作为 GitHub 默认上传内容。如果你后续想公开原始数据，请先确认原始数据的再分发许可。
+The current release includes the processed modeling dataset by default so that the experiments can be reproduced directly.
 
-## 环境依赖
+The original `freMTPL` data-extraction files are not included in the default GitHub release. Before publishing or redistributing the original data, please verify that redistribution is permitted under the dataset's license.
+
+## Environment and Dependencies
 
 ### Python
 
-建议使用 Python 3.10 及以上版本：
+Python 3.10 or later is recommended:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-主要依赖包括：
+The main dependencies include:
 
-- `numpy`
-- `pandas`
-- `scikit-learn`
-- `statsmodels`
-- `xgboost`
-- `torch`
-- `matplotlib`
-- `shap`
+* `numpy`
+* `pandas`
+* `scikit-learn`
+* `statsmodels`
+* `xgboost`
+* `torch`
+* `matplotlib`
+* `shap`
 
 ### R
 
-R 基线脚本会按需调用以下包：
+The R baseline scripts use the following packages:
 
-- `readr`
-- `dplyr`
-- `purrr`
-- `tidyverse`
-- `ggplot2`
-- `progress`
-- `gbm`
+* `readr`
+* `dplyr`
+* `purrr`
+* `tidyverse`
+* `ggplot2`
+* `progress`
+* `gbm`
 
-如果本机尚未安装，可在 R 中手动安装：
+If these packages are not already installed, install them manually in R:
 
 ```r
 install.packages(c("readr", "dplyr", "purrr", "tidyverse", "ggplot2", "progress", "gbm"))
 ```
 
-## 快速开始
+## Quick Start
 
-### 1. 运行 NAM 基线
+### 1. Run the NAM Baseline
 
-首次运行建议跳过 SHAP，并显式指定 CPU，避免因为没有 CUDA 或没有额外依赖而报错：
+For the first run, it is recommended to disable SHAP analysis and explicitly use the CPU to avoid errors caused by unavailable CUDA support or optional dependencies:
 
 ```bash
 python py_models/nam/run_nam.py --device cpu --no_shap
 ```
 
-### 2. 运行 MTL-NAM
+### 2. Run MTL-NAM
 
 ```bash
 python py_models/mtl-nam/run_mtl_nam.py --device cpu --no_shap
 ```
 
-### 3. 运行 R 基线
+### 3. Run the R Baselines
 
-GLM：
+GLM:
 
 ```bash
 Rscript r_models/glm.R
 ```
 
-GBM 固定参数版：
+GBM with fixed hyperparameters:
 
 ```bash
 Rscript r_models/GBM_fixed.R
 ```
 
-GBM 完整版（更重，适合进一步调参与分析）：
+Full GBM version, intended for additional tuning and analysis:
 
 ```bash
 Rscript r_models/GBM.R
 ```
 
-## 输出位置
+## Output Directories
 
-模型运行后会自动在以下目录生成结果：
+After the models are executed, results are automatically generated in the following directories:
 
-- `py_models/outputs_nam/`
-- `py_models/outputs_mtl-nam/`
-- `r_models/outputs/`
+* `py_models/outputs_nam/`
+* `py_models/outputs_mtl-nam/`
+* `r_models/outputs/`
 
-这些目录中的内容包括：
+The generated outputs may include:
 
-- OOF 预测结果
-- 交叉验证指标
-- 形状函数图
-- SHAP 图
-- 模型权重与运行配置
-
+* Out-of-fold predictions
+* Cross-validation metrics
+* Shape-function plots
+* SHAP plots
+* Model weights
+* Run configurations
 
 ## License
 
-本仓库代码采用 `MIT License` 发布，详见根目录下的 `LICENSE` 文件。
+The source code in this repository is released under the MIT License. See the `LICENSE` file in the repository root for details.
+
+```
+```
